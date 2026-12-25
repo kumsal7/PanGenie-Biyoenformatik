@@ -97,7 +97,7 @@ puan1(){ T=$1; [ -f eval/$T.ok ] && return 0; rm -rf eval/$T; mkdir -p eval/$T
   touch eval/$T.ok; }
 puan(){ export -f puan1; export ENV2
   for a in $ARMS; do for c in $COVS; do echo ${a}${c}x; done; done \
-   | xargs -P 4 -I{} bash -c 'set -euo pipefail; puan1 {}'
+   | xargs -P 2 -I{} bash -c 'set -euo pipefail; puan1 {}'
   $ENV2/bin/python $KOD/rapor.py $W; }
 
 "$1"
